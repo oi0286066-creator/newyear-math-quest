@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний переполох — ИВКЛИД</title>
+<style>
+:root{--navy:#10243a;--blue:#244a67;--ice:#e8f5f7;--gold:#f6c65b;--green:#5b9b83;--white:#fff;--muted:#bed0df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fbff;background:radial-gradient(circle at 20% 0%,#285779 0,#10243a 45%,#081522 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff99 1px,transparent 1px),radial-gradient(#ffffff55 1px,transparent 1px);background-size:75px 75px,120px 120px;background-position:10px 20px,50px 70px;animation:snow 20s linear infinite;opacity:.5}@keyframes snow{to{background-position:10px 600px,50px 700px}}
+main{position:relative;max-width:900px;margin:auto;padding:24px 16px 48px}.brand{letter-spacing:.16em;font-size:12px;color:var(--gold);font-weight:800;text-align:center}.card{background:linear-gradient(145deg,#17354fdd,#10243add);border:1px solid #ffffff28;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 60px #0004;backdrop-filter:blur(5px)}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,5vw,3.6rem);margin:.5em 0;color:#fff}h2{font-size:clamp(1.5rem,4vw,2.4rem)}p{line-height:1.65;color:#e4edf5}.hero{text-align:center;margin:24px 0}.subtitle{color:var(--muted);font-size:1.1rem}.btn{border:0;border-radius:14px;background:var(--gold);color:#14293a;font-weight:800;font-size:1rem;padding:14px 22px;cursor:pointer;transition:.2s;box-shadow:0 5px 0 #c99a3d}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:#d9edf3;box-shadow:0 5px 0 #9dbdc8}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.progress{height:9px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:18px 0}.progress>div{height:100%;background:var(--gold);width:0;transition:.4s}.pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff20;color:#d8e9f5;font-size:.85rem}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}.station{border:1px solid #ffffff25;background:#ffffff0c;border-radius:16px;padding:14px;text-align:center;min-height:120px}.station .emoji{font-size:2rem}.station.done{border-color:var(--gold);background:#f6c65b15}.station.lock{opacity:.45}.question{margin:20px 0;padding:20px;background:#ffffff0b;border:1px solid #ffffff20;border-radius:18px}.answers{display:grid;gap:10px;margin-top:18px}.answer{width:100%;text-align:left;border:1px solid #ffffff30;border-radius:14px;background:#ffffff0c;color:white;padding:14px;cursor:pointer;font-size:1rem}.answer:hover{background:#ffffff20}.answer.selected{border-color:var(--gold);background:#f6c65b22}.feedback{padding:13px;border-radius:12px;margin-top:14px}.good{background:#367c6044;border:1px solid #5b9b83}.bad{background:#a83c3c33;border:1px solid #e17c7c}.hint{color:#f8d889}.hidden{display:none!important}.codeboxes{display:flex;gap:8px;justify-content:center}.codebox{width:52px;height:62px;border:2px solid #ffffff45;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:var(--gold)}footer{text-align:center;color:#b9cad7;margin:28px 0 0;font-size:.9rem}.small{font-size:.88rem;color:#bed0df}.confetti{font-size:2rem;letter-spacing:8px}.nameinput{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff10;color:white;font-size:1rem;margin:8px 0 18px}.nameinput::placeholder{color:#b8cad7}.finaltitle{color:var(--gold)}@media(max-width:560px){.card{border-radius:18px}.map{grid-template-columns:repeat(2,1fr)}.codebox{width:45px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">ИВКЛИД · МАТЕМАТИКА БЕЗ ЗУБРЁЖКИ</div>
+<section id="intro" class="card hero">
+<div class="confetti">❄️ 🎁 ✨</div>
+<h1>Новогодний<br><span style="color:var(--gold)">переполох!</span></h1>
+<p class="subtitle">Математическая миссия для 5 класса</p>
+<p>В мастерской Деда Мороза сломался волшебный замок! Пять частей секретного кода спрятаны в зимних локациях. Решай задачи, собирай цифры и помоги спасти праздник.</p>
+<label for="student">Как тебя зовут, математический герой?</label>
+<input id="student" class="nameinput" maxlength="30" placeholder="Введи имя">
+<div class="row" style="justify-content:center"><button class="btn" onclick="start()">Начать приключение ✨</button></div>
+<p class="small">⏱ Примерно 25–35 минут · 5 локаций · 15 заданий</p>
+</section>
+<section id="game" class="hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span class="pill" id="greeting"></span><span class="pill" id="count"></span></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="map" id="map"></div>
+<div id="task"></div>
+</div>
+</section>
+<section id="finish" class="card hero hidden">
+<div class="confetti">🎄 ⭐ 🎉</div>
+<h1 class="finaltitle">Новый год спасён!</h1>
+<p id="finalmsg"></p>
+<h2>Твой волшебный код</h2>
+<div class="codeboxes" id="finalcode"></div>
+<p id="scoreline"></p>
+<p>Ты прошёл все испытания, проявил внимательность, смекалку и математическую силу!</p>
+<div class="card" style="margin-top:20px;background:#ffffff0b">
+<h2>🏅 Математический герой</h2>
+<p id="certname" style="font-size:1.4rem;color:var(--gold);font-weight:800"></p>
+<p>За прохождение новогоднего математического квеста и спасение мастерской Деда Мороза!</p>
+<p>ИВКЛИД · Математика без зубрёжки</p>
+</div>
+<button class="btn secondary" onclick="location.reload()">Пройти ещё раз</button>
+</section>
+<footer>ИВКЛИД · Математика без зубрёжки · Новогодний квест</footer>
+</main>
+<script>
+const stations=[
+{title:"Лес арифметических загадок",emoji:"🌲",intro:"Снеговик охраняет вход. Покажи, что умеешь вычислять и соблюдать порядок действий.",tasks:[
+{q:"Вычисли: 480 : 12 + 35 · 4",opts:["160","180","140"],a:0,h:"Сначала деление и умножение: 480 : 12 = 40; 35 · 4 = 140.",ex:"40 + 140 = 180. Ой! Проверим: 40 + 140 = 180.",correct:1},
+{q:"Вычисли: (125 − 45) : 8 + 17",opts:["27","10","37"],a:0,h:"Сначала скобки: 125 − 45 = 80. Затем деление.",ex:"80 : 8 + 17 = 10 + 17 = 27.",correct:0},
+{q:"Вычисли: 180 − (24 · 5) + 36 : 6",opts:["66","60","96"],a:0,h:"Сначала умножение и деление: 24 · 5 = 120, 36 : 6 = 6.",ex:"180 − 120 + 6 = 66.",correct:0,code:"6"}]},
+{title:"Мастерская эльфов",emoji:"🧝",intro:"Эльфы считают подарки и конфеты. Помоги им работать с дробями и делением.",tasks:[
+{q:"В коробке 48 конфет. Съели 1/6 всех конфет. Сколько конфет осталось?",opts:["8","40","42"],a:1,h:"Найди 1/6 от 48: 48 : 6 = 8. Это съели.",ex:"48 − 8 = 40 конфет.",correct:1},
+{q:"Есть 24 метра ленты. На один подарок нужно 3 метра. Сколько подарков можно украсить?",opts:["8","6","12"],a:0,h:"Раздели всю ленту на расход для одного подарка.",ex:"24 : 3 = 8 подарков.",correct:0},
+{q:"Было 35 игрушек. 2/5 упаковали в красные коробки, 1/5 — в синие. Сколько осталось?",opts:["14","21","7"],a:0,h:"2/5 от 35 = 14; 1/5 от 35 = 7. Всего упаковали 21.",ex:"35 − 14 − 7 = 14. Осталось 14 игрушек.",correct:0,code:"4"}]},
+{title:"Ледяной замок",emoji:"🏰",intro:"Ворота замка открываются только после решения уравнений.",tasks:[
+{q:"Реши уравнение: x + 27 = 64",opts:["37","91","47"],a:0,h:"Чтобы найти неизвестное слагаемое, вычти 27 из 64.",ex:"x = 64 − 27 = 37.",correct:0},
+{q:"Реши уравнение: 5x = 45",opts:["9","40","5"],a:0,h:"Раздели обе части уравнения на 5.",ex:"x = 45 : 5 = 9.",correct:0},
+{q:"Реши уравнение: 5x + 7 = 42",opts:["7","9","35"],a:0,h:"Сначала вычти 7 из 42, затем раздели результат на 5.",ex:"5x = 35; x = 7.",correct:0,code:"7"}]},
+{title:"Снежная геометрия",emoji:"⛄",intro:"Снеговик строит снежную крепость. Реши геометрические задачки.",tasks:[
+{q:"Стороны треугольника равны 7 см, 9 см и 12 см. Найди периметр.",opts:["28 см","21 см","30 см"],a:0,h:"Периметр — сумма длин всех сторон.",ex:"7 + 9 + 12 = 28 см.",correct:0},
+{q:"Прямоугольная площадка длиной 9 м и шириной 4 м. Найди площадь.",opts:["36 м²","26 м²","13 м²"],a:0,h:"Площадь прямоугольника равна произведению длины и ширины.",ex:"9 · 4 = 36 м².",correct:0},
+{q:"Прямоугольник имеет стороны 8 м и 5 м. Найди периметр.",opts:["26 м","40 м","13 м"],a:0,h:"Периметр: P = 2 · (a + b).",ex:"2 · (8 + 5) = 26 м.",correct:0,code:"6"}]},
+{title:"Тайна звёздного неба",emoji:"🌟",intro:"Последние испытания! Звёзды проверяют твою логику.",tasks:[
+{q:"Продолжи последовательность: 2, 6, 12, 20, 30, …",opts:["40","42","36"],a:1,h:"Разности между соседними числами: 4, 6, 8, 10. Следующая разность — 12.",ex:"30 + 12 = 42.",correct:1},
+{q:"Какое число делится одновременно на 3 и на 5?",opts:["25","18","30"],a:2,h:"Число, делящееся на 5, заканчивается на 0 или 5. Для делимости на 3 сумма цифр должна делиться на 3.",ex:"30 делится и на 3, и на 5.",correct:2},
+{q:"42 конфеты разложили в 3 коробки. В первой 12, во второй 18. Сколько в третьей?",opts:["12","10","14"],a:0,h:"Сначала сложи конфеты в первых двух коробках, затем вычти из 42.",ex:"42 − 12 − 18 = 12.",correct:0,code:"2"}]}
+];
+let si=0,ti=0,score=0,attempts=0,code=[],studentName="Математик";
+function start(){studentName=(document.getElementById("student").value.trim()||"Математик");document.getElementById("intro").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("greeting").textContent="🎅 "+studentName;render()}
+function renderMap(){let m=document.getElementById("map");m.innerHTML="";stations.forEach((s,i)=>{let d=document.createElement("div");d.className="station "+(i<si?"done":i>si?"lock":"");d.innerHTML=`<div class="emoji">${s.emoji}</div><strong>${i+1}. ${s.title}</strong><div class="small">${i<si?"✓ Пройдено":i===si?"Текущая локация":"🔒"}</div>`;m.appendChild(d)})}
+function render(){renderMap();let total=stations.reduce((n,s)=>n+s.tasks.length,0);let done=si*3+ti;document.getElementById("count").textContent=`Испытание ${done+1} из ${total}`;document.getElementById("bar").style.width=(done/total*100)+"%";let s=stations[si],t=s.tasks[ti];let task=document.getElementById("task");task.innerHTML=`<h2>${s.emoji} ${s.title}</h2><p>${s.intro}</p><div class="question"><span class="pill">Задание ${ti+1} из 3</span><h3>${t.q}</h3><div class="answers">${t.opts.map((o,i)=>`<button class="answer" onclick="check(${i})">${String.fromCharCode(1040+i)}) ${o}</button>`).join("")}</div><div id="feedback"></div><div class="row" style="margin-top:14px"><button class="btn secondary" onclick="hint()">💡 Подсказка</button><button id="next" class="btn hidden" onclick="next()">Продолжить →</button></div></div>`}
+function check(i){let t=stations[si].tasks[ti],fb=document.getElementById("feedback");attempts++;document.querySelectorAll(".answer").forEach(b=>b.disabled=true);if(i===t.correct){document.querySelectorAll(".answer").forEach(b=>b.disabled=true);score++;fb.innerHTML=`<div class="feedback good">✨ Правильно! ${t.ex}</div>`;if(t.code)code.push(t.code);document.getElementById("next").classList.remove("hidden")}else{fb.innerHTML=`<div class="feedback bad">Не совсем! ${t.h} Попробуй ещё раз.</div>`;document.querySelectorAll(".answer").forEach(b=>b.disabled=false);if(t.code){} }}
+function hint(){let t=stations[si].tasks[ti];let fb=document.getElementById("feedback");fb.innerHTML=`<div class="feedback hint">💡 Подсказка: ${t.h}</div>`}
+function next(){ti++;if(ti>=3){si++;ti=0}if(si>=stations.length){finish();return}render()}
+function finish(){document.getElementById("game").classList.add("hidden");document.getElementById("finish").classList.remove("hidden");document.getElementById("finalmsg").textContent=`${studentName}, ты прошёл все пять локаций и помог вернуть праздник!`;document.getElementById("certname").textContent=studentName;let digits=["6","4","7","6","2"];let f=document.getElementById("finalcode");f.innerHTML="";digits.forEach(d=>{let b=document.createElement("div");b.className="codebox";b.textContent=d;f.appendChild(b)});document.getElementById("scoreline").textContent=`Правильные ответы при первой попытке: ${score} из 15. Не забывай: главное — не скорость, а умение рассуждать!`;document.getElementById("bar").style.width="100%"}
+</script>
+</body>
+</html>
